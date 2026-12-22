@@ -1,0 +1,16 @@
+- name: Install dan Konfigurasi Dasar Nginx
+  hosts: "{{ target_host | default('all') }}"
+  become: true
+  tasks:
+    - name: Install Nginx (Debian/Ubuntu)
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+      when: ansible_os_family == "Debian"
+
+    - name: Pastikan Nginx berjalan
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
