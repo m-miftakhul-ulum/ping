@@ -1,0 +1,6 @@
+- name: Test Koneksi ke Server Target
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Cek ping Ansible
+      ansible.builtin.ping:
